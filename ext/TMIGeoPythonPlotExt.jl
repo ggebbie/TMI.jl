@@ -17,6 +17,7 @@ Plot of plan view (lon-lat) in ocean using cartopy and PythonPlot (matplotlib)
 - `titlelabel`: optional title label
 - `fname`: output file name
 - `cenlon`: central longitude
+- `cmap`: matplotlib colormap name or object (default `"seismic"`)
 """
 function GeoPythonPlot.planviewplot(c::Field{<:Real},
     depth,
@@ -53,6 +54,7 @@ end
 - `titlelabel`: optional title label
 - `fname`: file name for saving plot
 - `cenlon`: central longitude
+- `cmap`: matplotlib colormap name or object (default `"seismic"`)
 """
 function planviewplot(b::BoundaryCondition,
     lims;
@@ -108,6 +110,7 @@ end
 - `lon`: longitude of section
 - `lims`: contour levels
 - `titlelabel`: optional title labeln
+- `cmap`: matplotlib colormap name or object (default `"seismic"`)
 """
 function sectionplot(field::Field{<:Real},
     lon,
