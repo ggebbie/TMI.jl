@@ -18,15 +18,29 @@ Plot of plan view (lon-lat) in ocean using cartopy and PythonPlot (matplotlib)
 - `fname`: output file name
 - `cenlon`: central longitude
 """
-function GeoPythonPlot.planviewplot(c::Field{<:Real}, depth, lims;titlelabel="planview plot",fname="fname.png",cenlon=-160.0) 
+function GeoPythonPlot.planviewplot(c::Field{<:Real},
+    depth,
+    lims;
+    titlelabel="planview plot",
+    fname="fname.png",
+    cenlon=-160.0,
+    cmap = "seismic") 
 
     cplan = planview(c,depth)
     lon = c.γ.lon
     lat = c.γ.lat
     
     # replace Field with Array
-    GeoPythonPlot.planviewplot(cplan, lon, lat, depth, lims; titlelabel=titlelabel,fname=fname,cenlon=cenlon,units=c.units) 
-
+    GeoPythonPlot.planviewplot(cplan,
+        lon,
+        lat,
+        depth,
+        lims;
+        titlelabel=titlelabel,
+        fname=fname,
+        cenlon=cenlon,
+        units=c.units,
+        cmap = cmap) 
 end
 
 """
@@ -40,15 +54,28 @@ end
 - `fname`: file name for saving plot
 - `cenlon`: central longitude
 """
-function planviewplot(b::BoundaryCondition, lims; titlelabel="boundary condition plot",fname="figure.png", cenlon= -160.0)
+function planviewplot(b::BoundaryCondition,
+    lims;
+    titlelabel="boundary condition plot",
+    fname="figure.png",
+    cenlon= -160.0,
+    cmap = "seismic")
 
     lon = b.axes[1]
     lat = b.axes[2]
     depth = b.k
     
     # replace Field with Array
-    GeoPythonPlot.planviewplot(b.tracer, lon, lat, depth, lims; titlelabel=titlelabel,fname=fname,cenlon=cenlon,units=b.units) 
-
+    GeoPythonPlot.planviewplot(b.tracer,
+        lon,
+        lat,
+        depth,
+        lims;
+        titlelabel=titlelabel,
+        fname=fname,
+        cenlon=cenlon,
+        units=b.units,
+        cmap = cmap) 
 end
 
 #     # is the boundary condition oriented correctly?
@@ -82,9 +109,24 @@ end
 - `lims`: contour levels
 - `titlelabel`: optional title labeln
 """
-function sectionplot(field::Field{<:Real}, lon, lims;titlelabel="longitude= "*string(lon)*"°E",fname="figure.png",units=:none) 
+function sectionplot(field::Field{<:Real},
+    lon,
+    lims;
+    titlelabel="longitude= "*string(lon)*"°E",
+    fname="figure.png",
+    units=:none,
+    cmap = "seismic")
+    
     Psection = section(field,lon)
-    GeoPythonPlot.sectionplot(Psection::Matrix, lon, field.γ.lat, field.γ.depth, lims;titlelabel=titlelabel,fname=fname,units=field.units) 
+    GeoPythonPlot.sectionplot(Psection::Matrix,
+        lon,
+        field.γ.lat,
+        field.γ.depth,
+        lims;
+        titlelabel=titlelabel,
+        fname=fname,
+        units=field.units,
+        cmap = cmap) 
 end
 
 end
