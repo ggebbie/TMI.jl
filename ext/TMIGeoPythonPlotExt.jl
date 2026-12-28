@@ -68,7 +68,9 @@ function planviewplot(b::BoundaryCondition,
     depth = b.k
     
     # the tracer of a surface region is a BitMatrix, but GeoPythonPlot needs a Matrix{<:Real}
-    GeoPythonPlot.planviewplot(Float64.(b.tracer),
+    # mask dry points as NaN so that land is not painted over by the contours
+    cplan = ifelse.(b.wet, Float64.(b.tracer), NaN)
+    GeoPythonPlot.planviewplot(cplan,
         lon,
         lat,
         depth,
