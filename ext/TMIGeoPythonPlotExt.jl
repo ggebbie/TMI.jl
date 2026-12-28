@@ -65,8 +65,8 @@ function planviewplot(b::BoundaryCondition,
     lat = b.axes[2]
     depth = b.k
     
-    # replace Field with Array
-    GeoPythonPlot.planviewplot(b.tracer,
+    # the tracer of a surface region is a BitMatrix, but GeoPythonPlot needs a Matrix{<:Real}
+    GeoPythonPlot.planviewplot(Float64.(b.tracer),
         lon,
         lat,
         depth,
